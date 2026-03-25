@@ -319,12 +319,13 @@ class AgentPickerScreen(ModalScreen[str | None]):
 
     def compose(self) -> ComposeResult:
         yield Static("Run Agent", id="agent-picker-header")
-        lv = ListView(id="agent-picker-list")
-        for name, desc in AGENT_DESCRIPTIONS.items():
-            lv.append(
+        yield ListView(
+            *[
                 ListItem(Label(f"  {name} — {desc}"), name=name)
-            )
-        yield lv
+                for name, desc in AGENT_DESCRIPTIONS.items()
+            ],
+            id="agent-picker-list",
+        )
 
     def on_list_view_selected(
         self, event: ListView.Selected
@@ -474,7 +475,7 @@ class CrewApp(App[None]):
         ("a", "add_task", "Add Task"),
         ("d", "delete_task", "Delete"),
         ("e", "edit_task", "Edit"),
-        ("g", "run_agent", "Agent"),
+        ("c", "run_agent", "Crew"),
         ("x", "toggle_status", "Toggle Done"),
         ("q", "quit", "Quit"),
         ("question_mark", "help", "Help"),

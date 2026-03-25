@@ -37,3 +37,11 @@ BrainTrust? testing LLMs for why questions differ/non-determinism
 
 LLMs: language calculation
 - exponential
+
+Agents vs Skills
+* skills invoke agents when applicable to automate tasks
+* agents are aware of skills
+* agents contribute to authorship of documents (Description of people in roles)
+* skills and personas are intermixed
+
+building an application with AI vs using AI in the application
